@@ -1,0 +1,64 @@
+Create a mobile-responsive React website based on the structure and content of https://naacpftlbroward.com/ but for the Saint Lucie County NAACP instead. Match the design style, layout, and section structure closely, including:
+
+1. **Hero Section**:
+   - Full-width image or background with bold NAACP branding
+   - Large title: “NAACP Saint Lucie County Branch”
+   - Subheading: “Ensuring the political, educational, social, and economic equality of rights of all persons and eliminating race-based discrimination.”
+   - Prominent “Join Us” or “Donate” call-to-action button.
+
+2. **Navigation Bar**:
+   - Sticky navbar with logo on left and links on right:
+     - Home
+     - About Us
+     - Membership
+     - Events
+     - Youth Council
+     - Contact
+     - Donate (highlighted)
+
+3. **About Section**:
+   - Brief history of the NAACP.
+   - Statement about the mission and vision of the Saint Lucie County branch.
+   - Replace any local info from Broward with Saint Lucie-specific info.
+
+4. **Membership Section**:
+   - Info on how to join.
+   - Button for online membership form or printable PDF.
+   - Membership benefits.
+
+5. **Events Section**:
+   - Upcoming and past events in card format.
+   - Include placeholder components for date, description, location, RSVP buttons.
+
+6. **Youth Council Section**:
+   - Explanation of the Youth Council.
+   - How to get involved.
+
+7. **Contact Section**:
+   - Contact form (Name, Email, Message).
+   - Branch address and phone.
+   - Email and social media icons (Facebook, Instagram).
+
+8. **Donate Section**:
+   - Embedded donation button or external link.
+   - Explanation of what donations support.
+
+9. **Footer**:
+   - NAACP Saint Lucie County logo.
+   - Address.
+   - Social media icons.
+   - Quick links.
+
+🖼️ **Design & Styling**:
+- Use a clean, professional style with NAACP branding: gold (#FDBA21), navy blue (#00205B), white (#FFFFFF).
+- Use mobile-first CSS with flexbox/grid.
+- Apply consistent spacing and fonts similar to the original site.
+- Use React Router for page navigation.
+- Build reusable components for sections like Navbar, Footer, EventCard, etc.
+
+📱 **Mobile Responsiveness**:
+- Make sure layout adjusts to mobile, tablet, and desktop views.
+- Hamburger menu for mobile navigation.
+- Touch-friendly buttons and spacing.
+
+Use placeholder images and text where needed. Assume content will be updated later.
