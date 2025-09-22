@@ -1,5 +1,5 @@
-import { Calendar } from "lucide-react";
-import EventCard from "./event-card";
+import { Calendar, Clock, MapPin, ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Events() {
@@ -14,109 +14,117 @@ export default function Events() {
 
   const upcomingEvents = [
     {
+      title: "Monthly Branch Meeting",
+      date: "NOV",
+      day: "28",
+      time: "Thursday, 7:00 PM",
+      location: "Saint Lucie Community Center",
+      description: "Join us for our monthly meeting to discuss ongoing initiatives and community priorities.",
+      category: "Meeting"
+    },
+    {
       title: "Youth Leadership Workshop",
-      date: "DEC 15",
+      date: "DEC",
+      day: "15",
       time: "Saturday, 2:00 PM",
       location: "Youth Center, Port St. Lucie",
-      description: "Empowering the next generation of civil rights leaders through interactive workshops and mentorship opportunities.",
-      imageUrl: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=250",
-      buttonText: "Learn More"
+      description: "Empowering the next generation through interactive workshops and mentorship.",
+      category: "Youth"
     },
     {
       title: "Voter Registration Drive",
-      date: "JAN 12",
-      time: "Sunday, 1:00 PM", 
+      date: "JAN",
+      day: "12",
+      time: "Sunday, 1:00 PM",
       location: "Tradition Square, Port St. Lucie",
-      description: "Help eligible citizens register to vote and learn about the upcoming elections and ballot initiatives.",
-      imageUrl: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=250",
-      buttonText: "Volunteer"
-    },
-    {
-      title: "Ask the Law Legal Clinic",
-      date: "JAN 24",
-      time: "Friday, 6:00 PM",
-      location: "NAACP Office, Fort Pierce",
-      description: "Free legal consultation for civil rights issues with volunteer attorneys from our Legal Redress Committee.",
-      imageUrl: "https://images.unsplash.com/photo-1589578228447-e1a4e481c6c8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=250",
-      buttonText: "Schedule"
+      description: "Help eligible citizens register to vote and learn about upcoming elections.",
+      category: "Civic"
     }
   ];
 
   return (
-    <section id="events" className="py-20 bg-gray-50">
+    <section id="upcoming-events" className="py-20 bg-soft-white coastal-texture">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-naacp-navy mb-6">Upcoming Events</h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-atlantic-blue mb-6">
+            Upcoming Events
+          </h2>
+          <p className="text-xl text-gray-700 max-w-3xl mx-auto">
             Join us for community meetings, workshops, and advocacy events throughout Saint Lucie County
           </p>
         </div>
 
-        {/* Featured Event */}
-        <div className="bg-white rounded-xl shadow-lg p-8 mb-12 border-l-4 border-naacp-gold">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex-1">
-              <div className="flex items-center space-x-4 mb-4">
-                <div className="bg-naacp-navy text-white px-4 py-2 rounded-lg text-center">
-                  <div className="text-sm font-medium">NOV</div>
-                  <div className="text-2xl font-bold">28</div>
+        {/* Events Grid */}
+        <div className="grid md:grid-cols-3 gap-8 mb-12">
+          {upcomingEvents.map((event, index) => (
+            <div key={index} className="group bg-light-sand rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+              {/* Date Badge */}
+              <div className="flex items-center justify-between mb-6">
+                <div className="bg-coastal-teal text-soft-white px-4 py-2 rounded-xl text-center">
+                  <div className="text-sm font-medium">{event.date}</div>
+                  <div className="text-2xl font-bold">{event.day}</div>
                 </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-naacp-navy">Monthly Branch Meeting</h3>
-                  <p className="text-gray-600">Thursday, 7:00 PM</p>
-                </div>
+                <span className="bg-golden-sun text-atlantic-blue px-3 py-1 rounded-full text-sm font-semibold">
+                  {event.category}
+                </span>
               </div>
-              <p className="text-gray-700 mb-4">
-                Join us for our monthly branch meeting where we discuss ongoing initiatives, plan community events, and address local civil rights issues. All members and interested community members are welcome.
+              
+              {/* Event Details */}
+              <h3 className="text-xl font-bold text-atlantic-blue mb-3 group-hover:text-coastal-teal transition-colors">
+                {event.title}
+              </h3>
+              <p className="text-gray-600 mb-4 leading-relaxed">
+                {event.description}
               </p>
-              <div className="flex items-center text-gray-600 space-x-4">
-                <div className="flex items-center space-x-2">
-                  <Calendar className="w-5 h-5 text-naacp-gold" />
-                  <span>Saint Lucie Community Center, 123 MLK Jr. Blvd</span>
+              
+              {/* Event Info */}
+              <div className="space-y-2 mb-6">
+                <div className="flex items-center text-sm text-gray-600">
+                  <Clock className="w-4 h-4 mr-3 text-golden-sun" />
+                  {event.time}
+                </div>
+                <div className="flex items-center text-sm text-gray-600">
+                  <MapPin className="w-4 h-4 mr-3 text-golden-sun" />
+                  {event.location}
                 </div>
               </div>
-            </div>
-            <div className="mt-6 lg:mt-0 lg:ml-8">
-              <button 
-                onClick={() => handleRSVP("Monthly Branch Meeting")}
-                className="bg-naacp-gold text-naacp-navy px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-colors"
+              
+              {/* RSVP Button */}
+              <button
+                onClick={() => handleRSVP(event.title)}
+                className="w-full bg-atlantic-blue text-soft-white py-3 rounded-xl font-semibold group-hover:bg-coastal-teal transition-all duration-300 flex items-center justify-center"
               >
                 RSVP Now
+                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
               </button>
             </div>
-          </div>
-        </div>
-
-        {/* Events Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {upcomingEvents.map((event, index) => (
-            <EventCard
-              key={index}
-              title={event.title}
-              date={event.date}
-              time={event.time}
-              location={event.location}
-              description={event.description}
-              imageUrl={event.imageUrl}
-              buttonText={event.buttonText}
-              onButtonClick={() => handleRSVP(event.title)}
-            />
           ))}
         </div>
 
-        {/* Meeting Schedule Info */}
-        <div className="mt-16 bg-naacp-navy text-white p-8 rounded-xl">
-          <div className="text-center">
-            <h3 className="text-2xl font-bold mb-4">Regular Meeting Schedule</h3>
-            <p className="text-lg mb-6">
-              Our branch meetings are held on the 4th Thursday of each month at 7:00 PM
-              <br className="hidden sm:block" />
-              (Meetings in November and December are held on the 2nd Thursday due to holidays)
-            </p>
-            <div className="bg-naacp-gold text-naacp-navy px-6 py-3 rounded-lg inline-block font-semibold">
-              <Calendar className="inline w-5 h-5 mr-2" />
-              Next Meeting: Thursday, November 28th at 7:00 PM
-            </div>
+        {/* CTA Section */}
+        <div className="text-center bg-ocean-wave rounded-3xl p-12">
+          <h3 className="text-3xl font-bold text-soft-white mb-4">
+            Stay Connected
+          </h3>
+          <p className="text-lg text-light-sand mb-8 max-w-2xl mx-auto">
+            Don't miss important community events and meetings. View our complete calendar and get involved.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/events">
+              <button className="bg-golden-sun text-atlantic-blue px-8 py-4 rounded-xl font-bold hover:bg-yellow-300 transition-all duration-300 transform hover:scale-105">
+                View All Events
+              </button>
+            </Link>
+            <button
+              onClick={() => {
+                const element = document.getElementById('newsletter-signup');
+                element?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="border-2 border-golden-sun text-golden-sun px-8 py-4 rounded-xl font-bold hover:bg-golden-sun hover:text-atlantic-blue transition-all duration-300 transform hover:scale-105"
+            >
+              Subscribe
+            </button>
           </div>
         </div>
       </div>

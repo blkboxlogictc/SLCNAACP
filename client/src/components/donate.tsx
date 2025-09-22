@@ -1,21 +1,7 @@
-import { useState } from "react";
-import { Heart, Users, Megaphone, Home } from "lucide-react";
+import { Heart, Users, Megaphone, Home, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useToast } from "@/hooks/use-toast";
 
 export default function Donate() {
-  const { toast } = useToast();
-  const [selectedAmount, setSelectedAmount] = useState("");
-  const [formData, setFormData] = useState({
-    amount: "",
-    type: "one-time",
-    firstName: "",
-    lastName: "",
-    email: ""
-  });
 
   const impactAreas = [
     {
@@ -40,48 +26,18 @@ export default function Donate() {
     }
   ];
 
-  const donationAmounts = [25, 50, 100, 250];
-
-  const handleAmountSelect = (amount: number) => {
-    setSelectedAmount(amount.toString());
-    setFormData({...formData, amount: amount.toString()});
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!formData.amount || !formData.firstName || !formData.lastName || !formData.email) {
-      toast({
-        title: "Please fill in all required fields",
-        variant: "destructive"
-      });
-      return;
-    }
-
-    // In a real implementation, this would integrate with a secure payment processor
-    toast({
-      title: "Donation Processing",
-      description: `Thank you for your ${formData.amount === selectedAmount ? '$' + formData.amount : 'custom'} donation! You will be redirected to our secure payment processor.`
-    });
-
-    // Reset form
-    setFormData({
-      amount: "",
-      type: "one-time",
-      firstName: "",
-      lastName: "",
-      email: ""
-    });
-    setSelectedAmount("");
+  const handleDonateClick = () => {
+    // This would link to the official NAACP donation portal or a configured 3rd party service
+    window.open('https://donate.naacp.org/', '_blank');
   };
 
   return (
-    <section id="donate" className="py-20 bg-naacp-navy text-white">
+    <section id="donate" className="py-20 bg-ocean-wave text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">Support Our Mission</h2>
           <p className="text-xl max-w-3xl mx-auto">
-            Your donation helps us continue the fight for civil rights and social justice in Saint Lucie County
+            Your donation helps us continue the fight for civil rights and social justice in Saint Lucie County. Every contribution makes a difference!
           </p>
         </div>
 
@@ -95,8 +51,8 @@ export default function Donate() {
             <div className="space-y-6">
               {impactAreas.map((area, index) => (
                 <div key={index} className="flex items-start space-x-4">
-                  <div className="bg-naacp-gold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <area.icon className="text-naacp-navy w-5 h-5" />
+                  <div className="bg-golden-sun w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                    <area.icon className="text-atlantic-blue w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="font-semibold text-lg mb-2">{area.title}</h4>
@@ -107,112 +63,44 @@ export default function Donate() {
             </div>
           </div>
 
-          {/* Donation Form */}
-          <div className="bg-white text-gray-800 p-8 rounded-xl">
-            <h3 className="text-2xl font-bold text-naacp-navy mb-6 text-center">Make a Donation</h3>
+          {/* Simplified Donation Section */}
+          <div className="bg-white text-gray-800 p-8 rounded-xl text-center">
+            <h3 className="text-3xl font-bold text-atlantic-blue mb-6">Make a Donation</h3>
             
-            {/* Donation Amounts */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-              {donationAmounts.map((amount) => (
-                <button
-                  key={amount}
-                  onClick={() => handleAmountSelect(amount)}
-                  className={`py-3 rounded-lg font-semibold transition-colors ${
-                    selectedAmount === amount.toString()
-                      ? 'bg-naacp-gold text-naacp-navy'
-                      : 'border-2 border-naacp-gold text-naacp-navy hover:bg-naacp-gold'
-                  }`}
-                >
-                  ${amount}
-                </button>
-              ))}
-            </div>
+            <p className="text-lg text-gray-700 mb-8">
+              Ready to support our mission? Click below to donate securely through our official donation portal.
+            </p>
             
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <Label>Custom Amount</Label>
-                <div className="relative">
-                  <span className="absolute left-3 top-3 text-gray-500">$</span>
-                  <Input 
-                    type="number"
-                    min="1"
-                    placeholder="Enter amount"
-                    className="pl-8"
-                    value={formData.amount}
-                    onChange={(e) => {
-                      setFormData({...formData, amount: e.target.value});
-                      setSelectedAmount("");
-                    }}
-                  />
-                </div>
-              </div>
-              
-              <div>
-                <Label>Donation Type</Label>
-                <Select value={formData.type} onValueChange={(value) => setFormData({...formData, type: value})}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="one-time">One-time donation</SelectItem>
-                    <SelectItem value="monthly">Monthly recurring</SelectItem>
-                    <SelectItem value="quarterly">Quarterly recurring</SelectItem>
-                    <SelectItem value="annual">Annual recurring</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <Label>First Name</Label>
-                  <Input 
-                    type="text"
-                    placeholder="Enter first name"
-                    value={formData.firstName}
-                    onChange={(e) => setFormData({...formData, firstName: e.target.value})}
-                    required
-                  />
-                </div>
-                <div>
-                  <Label>Last Name</Label>
-                  <Input 
-                    type="text"
-                    placeholder="Enter last name"
-                    value={formData.lastName}
-                    onChange={(e) => setFormData({...formData, lastName: e.target.value})}
-                    required
-                  />
-                </div>
-              </div>
-              
-              <div>
-                <Label>Email Address</Label>
-                <Input 
-                  type="email"
-                  placeholder="Enter email address"
-                  value={formData.email}
-                  onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  required
-                />
-              </div>
-              
-              <Button type="submit" className="w-full bg-naacp-gold text-naacp-navy hover:bg-yellow-400 font-semibold">
-                <Heart className="w-4 h-4 mr-2" />
-                Donate Now
-              </Button>
-              
-              <p className="text-sm text-center text-gray-600">
-                Your donation is secure and tax-deductible. You will receive a receipt via email.
-              </p>
-            </form>
+            {/* Large Donation Button */}
+            <Button
+              onClick={handleDonateClick}
+              className="w-full bg-golden-sun text-atlantic-blue hover:bg-yellow-400 font-bold text-xl py-6 mb-8 shadow-lg hover:shadow-xl transition-all"
+            >
+              <Heart className="w-6 h-6 mr-3" />
+              Donate Now
+              <ExternalLink className="w-5 h-5 ml-3" />
+            </Button>
+            
+            <p className="text-sm text-gray-600 mb-8">
+              You'll be redirected to our secure donation platform where you can choose your amount and payment method.
+            </p>
 
             {/* Other Ways to Give */}
-            <div className="mt-8 pt-6 border-t border-gray-200">
-              <h4 className="font-semibold text-naacp-navy mb-4">Other Ways to Give</h4>
-              <div className="space-y-2 text-sm text-gray-600">
-                <p>📧 Mail checks to: 123 MLK Jr. Blvd, Fort Pierce, FL 34950</p>
-                <p>📞 Call us at (772) 555-NAACP to donate by phone</p>
-                <p>🏢 Visit our office during business hours</p>
+            <div className="pt-6 border-t border-gray-200">
+              <h4 className="font-semibold text-atlantic-blue mb-4 text-lg">Other Ways to Give</h4>
+              <div className="space-y-3 text-gray-700">
+                <div className="flex items-center justify-center space-x-2">
+                  <span>📧</span>
+                  <span>Mail checks to: PO Box 3103, Fort Pierce, FL 34954</span>
+                </div>
+                <div className="flex items-center justify-center space-x-2">
+                  <span>📞</span>
+                  <span>Call us at (772) 672-7357 to donate by phone</span>
+                </div>
+                <div className="flex items-center justify-center space-x-2">
+                  <span>🏢</span>
+                  <span>Visit our office during business hours</span>
+                </div>
               </div>
             </div>
           </div>

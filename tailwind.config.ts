@@ -11,6 +11,16 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        // New Coastal Color Scheme
+        'atlantic-blue': '#1E3A8A',
+        'coastal-teal': '#2D8C7F',
+        'golden-sun': '#F5B942',
+        'coral-red': '#D96459',
+        'light-sand': '#FAF3E0',
+        'soft-white': '#FFFFFF',
+        // Legacy NAACP colors for backwards compatibility
+        'naacp-navy': '#1E3A8A',
+        'naacp-gold': '#F5B942',
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {
@@ -61,6 +71,11 @@ export default {
           border: "var(--sidebar-border)",
           ring: "var(--sidebar-ring)",
         },
+      },
+      backgroundImage: {
+        'coastal-gradient': 'linear-gradient(135deg, #1E3A8A 0%, #2D8C7F 50%, #F5B942 100%)',
+        'warm-sand': 'linear-gradient(180deg, #FAF3E0 0%, #F5F0E6 100%)',
+        'ocean-wave': 'linear-gradient(90deg, #1E3A8A 0%, #2D8C7F 100%)',
       },
       keyframes: {
         "accordion-down": {

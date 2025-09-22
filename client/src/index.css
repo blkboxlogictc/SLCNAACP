@@ -24,10 +24,18 @@
   --ring: hsl(20, 14.3%, 4.1%);
   --radius: 0.5rem;
   
-  /* NAACP Brand Colors */
-  --naacp-navy: hsl(219, 100%, 18%);
-  --naacp-gold: hsl(45, 98%, 56%);
-  --naacp-white: hsl(0, 0%, 100%);
+  /* Coastal Color Scheme */
+  --atlantic-blue: #1E3A8A;
+  --coastal-teal: #2D8C7F;
+  --golden-sun: #F5B942;
+  --coral-red: #D96459;
+  --light-sand: #FAF3E0;
+  --soft-white: #FFFFFF;
+  
+  /* Legacy NAACP Colors (mapped to coastal scheme) */
+  --naacp-navy: #1E3A8A;
+  --naacp-gold: #F5B942;
+  --naacp-white: #FFFFFF;
 }
 
 .dark {
@@ -69,6 +77,56 @@
 }
 
 @layer utilities {
+  /* Coastal Color Utilities */
+  .bg-atlantic-blue {
+    background-color: var(--atlantic-blue);
+  }
+  
+  .bg-coastal-teal {
+    background-color: var(--coastal-teal);
+  }
+  
+  .bg-golden-sun {
+    background-color: var(--golden-sun);
+  }
+  
+  .bg-coral-red {
+    background-color: var(--coral-red);
+  }
+  
+  .bg-light-sand {
+    background-color: var(--light-sand);
+  }
+  
+  .bg-soft-white {
+    background-color: var(--soft-white);
+  }
+  
+  .text-atlantic-blue {
+    color: var(--atlantic-blue);
+  }
+  
+  .text-coastal-teal {
+    color: var(--coastal-teal);
+  }
+  
+  .text-golden-sun {
+    color: var(--golden-sun);
+  }
+  
+  .text-coral-red {
+    color: var(--coral-red);
+  }
+  
+  .text-light-sand {
+    color: var(--light-sand);
+  }
+  
+  .text-soft-white {
+    color: var(--soft-white);
+  }
+  
+  /* Legacy NAACP utilities (mapped to coastal colors) */
   .bg-naacp-navy {
     background-color: var(--naacp-navy);
   }
@@ -105,10 +163,44 @@
     border-color: var(--naacp-white);
   }
   
+  /* Hero background with coastal gradient overlay */
   .hero-bg {
-    background-image: linear-gradient(rgba(0, 32, 91, 0.7), rgba(0, 32, 91, 0.7)), url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080');
+    background-image:
+      linear-gradient(135deg, rgba(30, 58, 138, 0.8) 0%, rgba(45, 140, 127, 0.6) 50%, rgba(245, 185, 66, 0.3) 100%),
+      url('@/assets/hero_pic.jpg');
     background-size: cover;
-    background-position: center;
+    background-position: center top;
     background-attachment: fixed;
+  }
+  
+  /* Coastal gradient backgrounds */
+  .bg-coastal-gradient {
+    background: linear-gradient(135deg, #1E3A8A 0%, #2D8C7F 50%, #F5B942 100%);
+  }
+  
+  .bg-warm-sand {
+    background: linear-gradient(180deg, #FAF3E0 0%, #F5F0E6 100%);
+  }
+  
+  .bg-ocean-wave {
+    background: linear-gradient(90deg, #1E3A8A 0%, #2D8C7F 100%);
+  }
+  
+  /* Coastal texture overlays */
+  .coastal-texture {
+    position: relative;
+  }
+  
+  .coastal-texture::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(245, 185, 66, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(45, 140, 127, 0.1) 0%, transparent 50%);
+    pointer-events: none;
   }
 }
