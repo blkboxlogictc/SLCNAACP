@@ -11,16 +11,29 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
-        // New Coastal Color Scheme
-        'atlantic-blue': '#1E3A8A',
-        'coastal-teal': '#2D8C7F',
-        'golden-sun': '#F5B942',
-        'coral-red': '#D96459',
+        // NAACP Primary Brand Colors (must anchor the design)
+        'naacp-blue': '#002F6C',
+        'naacp-yellow': '#F5CB08',
+        
+        // NAACP Complementary Colors (sparingly as accents)
+        'caramel': '#F3BA16',
+        'grey': '#90A2BF',
+        'azure': '#0081C8',
+        'sky-blue': '#51BAE8',
+        'purple': '#845FA1',
+        'grass': '#98C13D',
+        'garnet': '#AC2B37',
+        'tangerine': '#ED8B00',
+        
+        // Legacy colors for compatibility
+        'atlantic-blue': '#002F6C', // Map to NAACP Blue
+        'coastal-teal': '#0081C8',  // Map to Azure
+        'golden-sun': '#F5CB08',    // Map to NAACP Yellow
+        'coral-red': '#AC2B37',     // Map to Garnet
         'light-sand': '#FAF3E0',
         'soft-white': '#FFFFFF',
-        // Legacy NAACP colors for backwards compatibility
-        'naacp-navy': '#1E3A8A',
-        'naacp-gold': '#F5B942',
+        'naacp-navy': '#002F6C',    // Updated to proper NAACP Blue
+        'naacp-gold': '#F5CB08',    // Updated to proper NAACP Yellow
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {
@@ -73,9 +86,29 @@ export default {
         },
       },
       backgroundImage: {
-        'coastal-gradient': 'linear-gradient(135deg, #1E3A8A 0%, #2D8C7F 50%, #F5B942 100%)',
+        // NAACP brand-compliant gradients
+        'hero-gradient': 'linear-gradient(135deg, #002F6C 0%, #0081C8 35%, #51BAE8 60%, #F5CB08 100%)',
+        'coastal-radial': 'radial-gradient(circle at top left, #51BAE8 0%, #0081C8 45%, #002F6C 100%)',
+        'community-gradient': 'linear-gradient(120deg, #98C13D 0%, #51BAE8 50%, #FFFFFF 100%)',
+        'cta-gold-gradient': 'linear-gradient(90deg, #F5CB08 0%, #F3BA16 60%, #ED8B00 100%)',
+        'section-divider': 'linear-gradient(90deg, #002F6C 0%, #51BAE8 50%, #002F6C 100%)',
+        'card-accent': 'linear-gradient(45deg, #002F6C 0%, #0081C8 100%)',
+        // Legacy gradients (updated with NAACP colors)
+        'coastal-gradient': 'linear-gradient(135deg, #002F6C 0%, #0081C8 50%, #F5CB08 100%)',
         'warm-sand': 'linear-gradient(180deg, #FAF3E0 0%, #F5F0E6 100%)',
-        'ocean-wave': 'linear-gradient(90deg, #1E3A8A 0%, #2D8C7F 100%)',
+        'ocean-wave': 'linear-gradient(90deg, #002F6C 0%, #0081C8 100%)',
+      },
+      fontFamily: {
+        'heading': ['"Gothic CG No3"', '"Arial Black"', 'sans-serif'],
+        'body': ['"Verlag"', '"Inter"', 'sans-serif'],
+        'serif': ['"Adobe Garamond Pro"', '"Georgia"', 'serif'],
+      },
+      boxShadow: {
+        'naacp-subtle': '0 10px 30px rgba(0, 47, 108, 0.08)',
+        'naacp-medium': '0 15px 40px rgba(0, 47, 108, 0.12)',
+        'naacp-strong': '0 20px 50px rgba(0, 47, 108, 0.16)',
+        'naacp-glow': '0 0 20px rgba(245, 203, 8, 0.3)',
+        'naacp-hover': '0 20px 60px rgba(0, 47, 108, 0.15)',
       },
       keyframes: {
         "accordion-down": {
